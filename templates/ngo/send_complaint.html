@@ -1,0 +1,43 @@
+{% extends 'ngo/ngo_base.html' %}
+
+{% block dashboard_title %}Report an Issue{% endblock %}
+
+{% block dashboard_content %}
+<div class="card" style="max-width: 650px;">
+    <p style="margin-bottom: 25px; color: #666;">Submit a complaint to the administrator. If the issue is related to a
+        specific restaurant, please mention it in the subject or message.</p>
+    <form method="POST">
+        {% csrf_token %}
+        <div class="form-group">
+            <label>Subject</label>
+            {{ form.subject }}
+        </div>
+        <div class="form-group">
+            <label>Message Details (Include Restaurant Name if applicable)</label>
+            {{ form.message }}
+        </div>
+        <button type="submit" class="btn btn-primary"
+            style="width: 100%; background-color: var(--secondary-color);">Submit Report</button>
+    </form>
+
+    <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #eee;">
+        <h4 style="margin-bottom: 10px;">Available Restaurants List:</h4>
+        <ul style="font-size: 0.9rem; color: #777; list-style-type: none; padding: 0;">
+            {% for rest in restaurants %}
+            <li><i class="fas fa-store"></i> {{ rest.restaurant_name }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+
+<style>
+    .form-group input,
+    .form-group textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        outline: none;
+    }
+</style>
+{% endblock %}

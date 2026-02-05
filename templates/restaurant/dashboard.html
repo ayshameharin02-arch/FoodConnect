@@ -1,0 +1,59 @@
+{% extends 'restaurant/restaurant_base.html' %}
+
+{% block dashboard_title %}Dashboard Overview{% endblock %}
+
+{% block dashboard_content %}
+<div class="stats-grid">
+    <div class="stat-card">
+        <i class="fas fa-clock" style="font-size: 2rem; color: var(--primary-color); margin-bottom: 10px;"></i>
+        <h3>{{ pending_donations }}</h3>
+        <p>Pending Food</p>
+    </div>
+    <div class="stat-card">
+        <i class="fas fa-check-circle" style="font-size: 2rem; color: var(--secondary-color); margin-bottom: 10px;"></i>
+        <h3>{{ approved_donations }}</h3>
+        <p>Accepted Requests</p>
+    </div>
+    <div class="stat-card">
+        <i class="fas fa-times-circle" style="font-size: 2rem; color: var(--danger-color); margin-bottom: 10px;"></i>
+        <h3>{{ rejected_donations }}</h3>
+        <p>Rejected Requests</p>
+    </div>
+</div>
+
+<div class="card" style="margin-top: 30px;">
+    <h3 style="margin-bottom: 20px;">Recent Activity</h3>
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Food Item</th>
+                <th>Quantity</th>
+                <th>Status</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for donation in recent_donations %}
+            <tr>
+                <td>{{ donation.food_name }}</td>
+                <td>{{ donation.quantity }}</td>
+                <td>
+                    {% if donation.status == 'pending' %}
+                    <span class="badge badge-pending">Pending</span>
+                    {% elif donation.status == 'approved' %}
+                    <span class="badge badge-success">Approved</span>
+                    {% else %}
+                    <span class="badge badge-danger">{{ donation.status }}</span>
+                    {% endif %}
+                </td>
+                <td>{{ donation.created_at|date:"M d, Y" }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4" style="text-align: center;">No recent activity.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

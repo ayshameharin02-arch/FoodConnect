@@ -1,0 +1,37 @@
+{% extends 'restaurant/restaurant_base.html' %}
+
+{% block dashboard_title %}Complaint Replies{% endblock %}
+
+{% block dashboard_content %}
+<div style="display: flex; flex-direction: column; gap: 20px;">
+    {% for complaint in complaints %}
+    <div class="card">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+            <h3 style="color: var(--dark-color);">{{ complaint.subject }}</h3>
+            <span style="font-size: 0.8rem; color: #999;">{{ complaint.created_at|date:"M d, Y" }}</span>
+        </div>
+        <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+            <p><strong>Your Message:</strong></p>
+            <p style="color: #555;">{{ complaint.message }}</p>
+        </div>
+
+        {% if complaint.is_replied %}
+        <div style="border-top: 2px solid var(--secondary-color); padding-top: 15px; position: relative;">
+            <span
+                style="position: absolute; top: -12px; left: 20px; background: white; padding: 0 10px; color: var(--secondary-color); font-weight: 600; font-size: 0.8rem;">ADMIN
+                REPLY</span>
+            <p style="color: var(--dark-color); line-height: 1.6;">{{ complaint.reply }}</p>
+            <p style="margin-top: 10px; font-size: 0.75rem; color: #999; text-align: right;">Replied on {{
+                complaint.replied_at|date:"M d, Y H:i" }}</p>
+        </div>
+        {% else %}
+        <p style="color: #f39c12; font-style: italic;"><i class="fas fa-clock"></i> Waiting for admin response...</p>
+        {% endif %}
+    </div>
+    {% empty %}
+    <div class="card" style="text-align: center;">
+        <p>You haven't submitted any complaints yet.</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

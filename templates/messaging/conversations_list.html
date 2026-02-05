@@ -1,0 +1,212 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Conversations{% endblock %}
+
+{% block content %}
+<style>
+    .messages-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 30px;
+        border-radius: 10px;
+        margin-bottom: 30px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    
+    .messages-header h2 {
+        margin: 0;
+        font-size: 2rem;
+        font-weight: 700;
+    }
+    
+    .messages-header-subtitle {
+        opacity: 0.9;
+        margin-top: 5px;
+        font-size: 0.95rem;
+    }
+    
+    .conversation-card {
+        background: white;
+        border-radius: 10px;
+        padding: 20px;
+        margin-bottom: 15px;
+        border-left: 4px solid #667eea;
+        cursor: pointer;
+        transition: all 0.3s;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        text-decoration: none;
+        color: inherit;
+        display: block;
+    }
+    
+    .conversation-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 6px 20px rgba(102, 126, 234, 0.2);
+        border-left-color: #764ba2;
+    }
+    
+    .conversation-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: start;
+        margin-bottom: 12px;
+    }
+    
+    .conversation-name {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #333;
+        margin: 0;
+    }
+    
+    .conversation-time {
+        font-size: 0.8rem;
+        color: #999;
+    }
+    
+    .conversation-preview {
+        color: #666;
+        font-size: 0.95rem;
+        margin: 8px 0 0 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    
+    .conversation-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px solid #f0f0f0;
+    }
+    
+    .conversation-sender {
+        font-size: 0.85rem;
+        color: #999;
+        font-weight: 600;
+    }
+    
+    .new-badge {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 600;
+    }
+    
+    .online-indicator {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 0.85rem;
+        color: #4caf50;
+    }
+    
+    .online-indicator::before {
+        content: '';
+        width: 8px;
+        height: 8px;
+        background: #4caf50;
+        border-radius: 50%;
+    }
+    
+    .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+        color: #999;
+    }
+    
+    .empty-state i {
+        font-size: 4rem;
+        color: #ddd;
+        margin-bottom: 20px;
+    }
+    
+    .empty-state h4 {
+        color: #333;
+        font-weight: 600;
+    }
+    
+    .empty-state-action {
+        margin-top: 20px;
+    }
+    
+    .empty-state-action a {
+        display: inline-block;
+        padding: 10px 25px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-radius: 25px;
+        text-decoration: none;
+        transition: all 0.3s;
+    }
+    
+    .empty-state-action a:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    }
+</style>
+
+<div class="container mt-4">
+    <!-- Header -->
+    <div class="messages-header">
+        <h2><i class="fas fa-comments"></i> Messages</h2>
+        <div class="messages-header-subtitle">Your conversations with restaurants and NGOs</div>
+    </div>
+
+    <!-- Conversations List -->
+    {% if conversations %}
+        <div>
+            {% for conversation in conversations %}
+                <a href="{% url 'conversation_detail' conversation.id %}" class="conversation-card">
+                    <div class="conversation-header">
+                        <h5 class="conversation-name">
+                            {% if user_type == 'restaurant' %}
+                                {{ conversation.ngo.ngo_name }}
+                            {% else %}
+                                {{ conversation.restaurant.restaurant_name }}
+                            {% endif %}
+                        </h5>
+                        <span class="conversation-time">{{ conversation.updated_at|date:"M d, H:i" }}</span>
+                    </div>
+                    
+                    <p class="conversation-preview">
+                        <strong>{{ conversation.messages.last.sender.username }}:</strong>
+                        {{ conversation.messages.last.content|truncatewords:12 }}
+                    </p>
+                    
+                    <div class="conversation-meta">
+                        <span class="online-indicator">Online</span>
+                        {% if conversation.messages.last.is_read == False and conversation.messages.last.sender != request.user %}
+                            <span class="new-badge"><i class="fas fa-star"></i> New Message</span>
+                        {% endif %}
+                    </div>
+                </a>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <i class="fas fa-inbox"></i>
+            <h4>No conversations yet</h4>
+            <p>You don't have any conversations yet.</p>
+            <p style="color: #bbb; font-size: 0.9rem;">Find food donations or restaurants to start messaging and coordinate donations!</p>
+            <div class="empty-state-action">
+                <a href="{% url 'view_available_food' %}">
+                    <i class="fas fa-plus"></i> View Available Food
+                </a>
+            </div>
+        </div>
+    {% endif %}
+</div>
+
+<style>
+    a.conversation-card {
+        text-decoration: none;
+        color: inherit;
+    }
+</style>
+{% endblock %}

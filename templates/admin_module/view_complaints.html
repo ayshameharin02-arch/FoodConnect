@@ -1,0 +1,43 @@
+{% extends 'admin_module/admin_base.html' %}
+
+{% block dashboard_title %}User Complaints{% endblock %}
+
+{% block dashboard_content %}
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>User</th>
+            <th>Subject</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for complaint in complaints %}
+        <tr>
+            <td>{{ complaint.user.username }} ({{ complaint.user.user_type }})</td>
+            <td>{{ complaint.subject }}</td>
+            <td>{{ complaint.created_at|date:"M d, Y" }}</td>
+            <td>
+                {% if complaint.is_replied %}
+                <span class="badge badge-success">Replied</span>
+                {% else %}
+                <span class="badge badge-danger">Pending</span>
+                {% endif %}
+            </td>
+            <td>
+                <a href="{% url 'reply_complaint' complaint.pk %}" class="btn btn-primary"
+                    style="padding: 5px 10px; font-size: 0.8rem;">
+                    {% if complaint.is_replied %}View Reply{% else %}Reply{% endif %}
+                </a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5" style="text-align: center;">No complaints found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

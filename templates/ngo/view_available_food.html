@@ -1,0 +1,42 @@
+{% extends 'ngo/ngo_base.html' %}
+
+{% block dashboard_title %}Available Food Donations{% endblock %}
+
+{% block dashboard_content %}
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 25px;">
+    {% for food in food_list %}
+    <div class="card" style="padding: 0; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: var(--secondary-color); color: white; padding: 15px; position: relative;">
+            <h3 style="margin: 0;">{{ food.food_name }}</h3>
+            <span style="font-size: 0.8rem; opacity: 0.9;">Available until: {{ food.available_until|date:"M d, Y - H:i" }}</span>
+        </div>
+        <div style="padding: 20px; flex: 1;">
+            <p><strong><i class="fas fa-store"></i> Restaurant:</strong> {{ food.restaurant.restaurant_name }}</p>
+            <p><strong><i class="fas fa-balance-scale"></i> Quantity:</strong> {{ food.quantity }}</p>
+            <p style="margin-top: 10px; color: #666; font-size: 0.9rem;">{{ food.description }}</p>
+            <div style="margin-top: 15px; background: #f9f9f9; padding: 10px; border-radius: 5px;">
+                <p style="font-size: 0.85rem; margin: 0;"><strong><i class="fas fa-map-marker-alt"></i> Pickup:</strong>
+                </p>
+                <p style="font-size: 0.85rem; margin: 0; color: #555;">{{ food.pickup_address }}</p>
+            </div>
+        </div>
+        <div style="padding: 20px; border-top: 1px solid #eee;">
+            <a href="{% url 'request_food' food.pk %}" class="btn btn-primary"
+                style="width: 100%; background-color: var(--secondary-color); text-align: center; margin-bottom: 10px;"
+                onclick="return confirm('Do you want to request this food?')">Request Pickup</a>
+            <a href="{% url 'start_conversation' food.restaurant.user.id %}" class="btn btn-primary"
+                style="width: 100%; background-color: #6c757d; text-align: center; text-decoration: none; display: inline-block;">
+                <i class="fas fa-comments"></i> Message Restaurant
+            </a>
+        </div>
+    </div>
+    {% empty %}
+    <div class="card" style="grid-column: 1/-1; text-align: center; padding: 50px;">
+        <i class="fas fa-info-circle" style="font-size: 3rem; color: #ccc; margin-bottom: 20px;"></i>
+        <h3>No food donations currently available.</h3>
+        <p>All available food donations have been requested or approved by restaurants.</p>
+        <p style="color: #999; font-size: 0.9rem; margin-top: 15px;">💡 <strong>Tip:</strong> Once a restaurant approves a food request, it becomes unavailable to other NGOs. Check back later for new donations!</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,135 @@
+{% extends 'ngo/ngo_base.html' %}
+
+{% block dashboard_title %}Feedback History{% endblock %}
+
+{% block dashboard_content %}
+<style>
+    .feedback-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+        padding-bottom: 20px;
+        border-bottom: 2px solid #f0f0f0;
+    }
+    
+    .rating-average {
+        text-align: center;
+    }
+    
+    .rating-stars {
+        font-size: 2rem;
+        margin: 10px 0;
+    }
+    
+    .feedback-item {
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        margin-bottom: 15px;
+        border-left: 5px solid #ddd;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    
+    .feedback-item.rating-5 {
+        border-left-color: #28a745;
+    }
+    
+    .feedback-item.rating-4 {
+        border-left-color: #20c997;
+    }
+    
+    .feedback-item.rating-3 {
+        border-left-color: #ffc107;
+    }
+    
+    .feedback-item.rating-2 {
+        border-left-color: #fd7e14;
+    }
+    
+    .feedback-item.rating-1 {
+        border-left-color: #dc3545;
+    }
+    
+    .feedback-header-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+    }
+    
+    .rating-badge {
+        display: inline-block;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-weight: 600;
+        font-size: 0.9rem;
+    }
+    
+    .rating-badge.rating-5 { background: #d4edda; color: #155724; }
+    .rating-badge.rating-4 { background: #d1ecf1; color: #0c5460; }
+    .rating-badge.rating-3 { background: #fff3cd; color: #856404; }
+    .rating-badge.rating-2 { background: #ffe5d5; color: #b85a0d; }
+    .rating-badge.rating-1 { background: #f8d7da; color: #721c24; }
+    
+    .feedback-message {
+        color: #555;
+        line-height: 1.6;
+        margin: 10px 0;
+    }
+    
+    .feedback-date {
+        font-size: 0.85rem;
+        color: #999;
+        margin-top: 10px;
+    }
+    
+    .no-feedback {
+        text-align: center;
+        padding: 50px 20px;
+    }
+</style>
+
+<div class="feedback-header">
+    <h2>Your Feedback History</h2>
+    <div class="rating-average">
+        <p style="color: #666; margin: 0;">Average Rating</p>
+        <div class="rating-stars">
+            {% if avg_rating >= 1 %}⭐{% endif %}
+            {% if avg_rating >= 2 %}⭐{% endif %}
+            {% if avg_rating >= 3 %}⭐{% endif %}
+            {% if avg_rating >= 4 %}⭐{% endif %}
+            {% if avg_rating >= 5 %}⭐{% endif %}
+        </div>
+        <p style="font-size: 1.3rem; font-weight: 700; color: var(--secondary-color); margin: 5px 0;">{{ avg_rating }}/5</p>
+    </div>
+</div>
+
+{% if feedbacks %}
+    <div>
+        {% for feedback in feedbacks %}
+            <div class="feedback-item rating-{{ feedback.rating }}">
+                <div class="feedback-header-top">
+                    <div>
+                        <span class="rating-badge rating-{{ feedback.rating }}">
+                            {% for i in "12345" %}
+                                {% if i|add:"0" <= feedback.rating %}⭐{% endif %}
+                            {% endfor %}
+                            {{ feedback.rating }} Star{% if feedback.rating > 1 %}s{% endif %}
+                        </span>
+                    </div>
+                </div>
+                <p class="feedback-message">{{ feedback.message }}</p>
+                <p class="feedback-date">{{ feedback.created_at|date:"F d, Y \a\t H:i" }}</p>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="no-feedback">
+        <i class="fas fa-comments" style="font-size: 3rem; color: #ccc; margin-bottom: 20px;"></i>
+        <h3>No feedback submitted yet</h3>
+        <p>Start sharing your experience to help us improve!</p>
+        <a href="{% url 'ngo_send_feedback' %}" class="btn btn-primary" style="margin-top: 15px; display: inline-block; background: var(--secondary-color); color: white; padding: 10px 20px; border-radius: 6px; text-decoration: none;">Give Feedback</a>
+    </div>
+{% endif %}
+{% endblock %}

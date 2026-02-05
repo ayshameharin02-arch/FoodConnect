@@ -1,0 +1,38 @@
+{% extends 'ngo/ngo_base.html' %}
+
+{% block dashboard_title %}Admin Responses{% endblock %}
+
+{% block dashboard_content %}
+<div style="display: flex; flex-direction: column; gap: 20px;">
+    {% for complaint in complaints %}
+    <div class="card"
+        style="border-left: 5px solid {% if complaint.is_replied %}var(--success-color){% else %}var(--accent-color){% endif %};">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+            <h3 style="color: var(--dark-color);">{{ complaint.subject }}</h3>
+            <span style="font-size: 0.8rem; color: #999;">{{ complaint.created_at|date:"M d, Y" }}</span>
+        </div>
+        <div style="background: #f9f9f9; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+            <p style="font-size: 0.9rem; margin-bottom: 5px;"><strong>Your Report:</strong></p>
+            <p style="color: #555; font-size: 0.95rem;">{{ complaint.message }}</p>
+        </div>
+
+        {% if complaint.is_replied %}
+        <div style="padding-top: 15px; border-top: 1px solid #eee;">
+            <p style="color: var(--secondary-color); font-weight: 700; margin-bottom: 10px; font-size: 0.85rem;"><i
+                    class="fas fa-check-circle"></i> ADMIN FEEDBACK</p>
+            <p style="color: var(--dark-color); line-height: 1.6; font-size: 0.95rem;">{{ complaint.reply }}</p>
+            <p style="margin-top: 10px; font-size: 0.75rem; color: #aaa; text-align: right;">Replied on {{
+                complaint.replied_at|date:"M d, Y H:i" }}</p>
+        </div>
+        {% else %}
+        <p style="color: var(--accent-color); font-style: italic; font-size: 0.9rem;"><i class="fas fa-history"></i>
+            Under review by admin...</p>
+        {% endif %}
+    </div>
+    {% empty %}
+    <div class="card" style="text-align: center; padding: 40px;">
+        <p>No reports found.</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends 'admin_module/admin_base.html' %}
+
+{% block dashboard_title %}Manage NGOs{% endblock %}
+
+{% block dashboard_content %}
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>NGO Name</th>
+            <th>Reg Number</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Status</th>
+            <th>Joined</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for ngo in ngos %}
+        <tr>
+            <td>{{ ngo.ngo_name }}</td>
+            <td>{{ ngo.registration_number }}</td>
+            <td>{{ ngo.user.email }}</td>
+            <td>{{ ngo.user.phone }}</td>
+            <td>
+                {% if ngo.is_approved %}
+                <span class="badge badge-success">Approved</span>
+                {% else %}
+                <span class="badge badge-pending">Pending</span>
+                {% endif %}
+            </td>
+            <td>{{ ngo.created_at|date:"M d, Y" }}</td>
+            <td>
+                {% if not ngo.is_approved %}
+                <a href="{% url 'approve_ngo' ngo.pk %}" class="btn btn-primary"
+                    style="padding: 5px 10px; font-size: 0.8rem; background-color: var(--secondary-color);">Approve</a>
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="7" style="text-align: center;">No NGOs found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

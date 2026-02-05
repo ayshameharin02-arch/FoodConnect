@@ -1,0 +1,52 @@
+{% extends 'ngo/ngo_base.html' %}
+
+{% block dashboard_title %}My Food Requests{% endblock %}
+
+{% block dashboard_content %}
+<div class="card">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Food Item</th>
+                <th>Restaurant</th>
+                <th>Quantity</th>
+                <th>Status</th>
+                <th>Date</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for req in requests %}
+            <tr>
+                <td>{{ req.food_name }}</td>
+                <td>{{ req.restaurant.restaurant_name }}</td>
+                <td>{{ req.quantity }}</td>
+                <td>
+                    {% if req.status == 'approved' %}
+                    <span class="badge badge-success">Approved</span>
+                    {% elif req.status == 'rejected' %}
+                    <span class="badge badge-danger">Rejected</span>
+                    {% else %}
+                    <span class="badge badge-pending">Pending</span>
+                    {% endif %}
+                </td>
+                <td>{{ req.updated_at|date:"M d, Y" }}</td>
+                <td>
+                    {% if req.status == 'pending' %}
+                    <a href="{% url 'cancel_request' req.pk %}" class="btn btn-outline"
+                        style="padding: 5px 10px; font-size: 0.8rem; border-color: var(--danger-color); color: var(--danger-color);"
+                        onclick="return confirm('Cancel this request?')">Cancel</a>
+                    {% else %}
+                    -
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6" style="text-align: center;">You haven't made any requests yet.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

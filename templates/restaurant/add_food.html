@@ -1,0 +1,43 @@
+{% extends 'restaurant/restaurant_base.html' %}
+
+{% block dashboard_title %}Add Remaining Food{% endblock %}
+
+{% block dashboard_content %}
+<div class="card" style="max-width: 600px;">
+    <form method="POST">
+        {% csrf_token %}
+        <div class="form-group">
+            <label>Food Item Name</label>
+            {{ form.food_name }}
+        </div>
+        <div class="form-group">
+            <label>Quantity (e.g., 5kg, 10 plates)</label>
+            {{ form.quantity }}
+        </div>
+        <div class="form-group">
+            <label>Pickup Address</label>
+            {{ form.pickup_address }}
+        </div>
+        <div class="form-group">
+            <label>Available Until</label>
+            {{ form.available_until }}
+        </div>
+        <div class="form-group">
+            <label>Description/Ingredients</label>
+            {{ form.description }}
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Add Food Post</button>
+    </form>
+</div>
+
+<style>
+    .form-group input,
+    .form-group textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        outline: none;
+    }
+</style>
+{% endblock %}

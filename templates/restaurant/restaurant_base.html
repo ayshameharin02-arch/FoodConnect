@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="sidebar">
+        <h3 style="padding: 0 30px 20px; color: var(--primary-color);">Restaurant Panel</h3>
+        <a href="{% url 'restaurant_home' %}" class="sidebar-link">
+            <i class="fas fa-chart-line"></i> Dashboard
+        </a>
+        <a href="{% url 'add_remaining_food' %}" class="sidebar-link">
+            <i class="fas fa-plus-circle"></i> Add Food
+        </a>
+        <a href="{% url 'view_remaining_food' %}" class="sidebar-link">
+            <i class="fas fa-utensils"></i> View Remaining Food
+        </a>
+        <a href="{% url 'view_food_request' %}" class="sidebar-link">
+            <i class="fas fa-hand-holding-heart"></i> Food Requests
+        </a>
+        <a href="{% url 'view_profile' %}" class="sidebar-link">
+            <i class="fas fa-user-circle"></i> Profile
+        </a>
+        <a href="{% url 'send_complaint' %}" class="sidebar-link">
+            <i class="fas fa-exclamation-triangle"></i> Send Complaint
+        </a>
+        <a href="{% url 'view_reply' %}" class="sidebar-link">
+            <i class="fas fa-reply-all"></i> View Replies
+        </a>
+        <a href="{% url 'conversations_list' %}" class="sidebar-link">
+            <i class="fas fa-comments"></i> Messages
+        </a>
+        <a href="{% url 'send_feedback' %}" class="sidebar-link">
+            <i class="fas fa-star"></i> Send Feedback
+        </a>
+        <a href="{% url 'restaurant_change_password' %}" class="sidebar-link">
+            <i class="fas fa-key"></i> Change Password
+        </a>
+    </div>
+    <div class="main-content">
+        <h2 style="margin-bottom: 30px;">{% block dashboard_title %}Restaurant Dashboard{% endblock %}</h2>
+        {% block dashboard_content %}{% endblock %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="sidebar">
+        <h3 style="padding: 0 30px 20px; color: var(--primary-color);">Admin Panel</h3>
+        <a href="{% url 'admin_home' %}" class="sidebar-link">
+            <i class="fas fa-chart-line"></i> Dashboard
+        </a>
+        <a href="{% url 'view_restaurants' %}" class="sidebar-link">
+            <i class="fas fa-store"></i> Restaurants
+        </a>
+        <a href="{% url 'view_ngos' %}" class="sidebar-link">
+            <i class="fas fa-building-ngo"></i> NGOs
+        </a>
+        <a href="{% url 'view_donations_all' %}" class="sidebar-link">
+            <i class="fas fa-utensils"></i> All Donations
+        </a>
+        <a href="{% url 'view_donations_approved' %}" class="sidebar-link">
+            <i class="fas fa-check-double"></i> Approved Food
+        </a>
+        <a href="{% url 'view_donations_rejected' %}" class="sidebar-link">
+            <i class="fas fa-times-circle"></i> Rejected Food
+        </a>
+        <a href="{% url 'view_complaints' %}" class="sidebar-link">
+            <i class="fas fa-exclamation-circle"></i> Complaints
+        </a>
+        <a href="{% url 'view_feedback' %}" class="sidebar-link">
+            <i class="fas fa-comment-dots"></i> Feedback
+        </a>
+        <a href="{% url 'admin_change_password' %}" class="sidebar-link">
+            <i class="fas fa-key"></i> Change Password
+        </a>
+    </div>
+    <div class="main-content">
+        <h2 style="margin-bottom: 30px;">{% block dashboard_title %}Dashboard Overview{% endblock %}</h2>
+        {% block dashboard_content %}{% endblock %}
+    </div>
+</div>
+{% endblock %}

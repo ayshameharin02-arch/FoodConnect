@@ -1,0 +1,30 @@
+{% extends 'ngo/ngo_base.html' %}
+
+{% block dashboard_title %}My Fund Raising Posts{% endblock %}
+
+{% block dashboard_content %}
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px;">
+    {% for fund in fund_requests %}
+    <div class="card">
+        <h3 style="color: var(--secondary-color); margin-bottom: 10px;">{{ fund.title }}</h3>
+        <p style="font-size: 1.2rem; font-weight: 700; color: var(--dark-color); margin-bottom: 15px;">Target: ${{
+            fund.amount_required }}</p>
+        <p><strong>Reason:</strong> {{ fund.reason }}</p>
+        <hr style="margin: 15px 0; border: none; border-top: 1px solid #eee;">
+        <p style="font-size: 0.85rem; color: #777;">Posted on {{ fund.created_at|date:"M d, Y" }}</p>
+        <div style="margin-top: 15px;">
+            {% if fund.is_active %}
+            <span class="badge badge-success">Active</span>
+            {% else %}
+            <span class="badge" style="background:#eee;">Closed</span>
+            {% endif %}
+        </div>
+    </div>
+    {% empty %}
+    <div class="card" style="grid-column: 1/-1; text-align: center;">
+        <p>You haven't posted any fund requests. <a href="{% url 'add_fund_request' %}"
+                style="color: var(--secondary-color);">Create one now</a>.</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

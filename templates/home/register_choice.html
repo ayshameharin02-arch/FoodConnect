@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}Register - Food Donation Network{% endblock %}
+
+{% block content %}
+<div style="padding: 100px 5%; text-align: center;">
+    <h1 style="margin-bottom: 50px; color: var(--dark-color);">Join Our Mission</h1>
+    <div
+        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 400px)); gap: 40px; justify-content: center;">
+        <div class="card" style="padding: 50px;">
+            <i class="fas fa-utensils" style="font-size: 4rem; color: var(--primary-color); margin-bottom: 30px;"></i>
+            <h2>I am a Restaurant</h2>
+            <p style="margin: 20px 0 30px;">Share your surplus food with local NGOs and help reduce waste.</p>
+            <a href="{% url 'register_restaurant' %}" class="btn btn-primary" style="width: 100%;">Register as
+                Restaurant</a>
+        </div>
+        <div class="card" style="padding: 50px;">
+            <i class="fas fa-users" style="font-size: 4rem; color: var(--secondary-color); margin-bottom: 30px;"></i>
+            <h2>I am an NGO</h2>
+            <p style="margin: 20px 0 30px;">Connect with local restaurants and receive food for your community.</p>
+            <a href="{% url 'register_ngo' %}" class="btn btn-primary"
+                style="width: 100%; background-color: var(--secondary-color);">Register as NGO</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,277 @@
+{% extends 'restaurant/restaurant_base.html' %}
+
+{% block dashboard_title %}Restaurant Profile{% endblock %}
+
+{% block dashboard_content %}
+<style>
+    .profile-container {
+        max-width: 900px;
+    }
+
+    .profile-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 40px;
+        padding: 30px;
+        background: linear-gradient(135deg, var(--primary-color), #ff9f5a);
+        border-radius: 15px;
+        color: white;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .profile-header-left {
+        display: flex;
+        align-items: center;
+        gap: 25px;
+    }
+
+    .profile-avatar {
+        width: 100px;
+        height: 100px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.5rem;
+        border: 3px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .profile-header-info h2 {
+        margin: 0 0 10px 0;
+        font-size: 1.8rem;
+        font-weight: 700;
+    }
+
+    .profile-header-info p {
+        margin: 0;
+        font-size: 0.95rem;
+        opacity: 0.95;
+    }
+
+    .edit-btn {
+        background: white;
+        color: var(--primary-color);
+        border: none;
+        padding: 10px 20px;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .edit-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        background: #f9f9f9;
+    }
+
+    .profile-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 25px;
+        margin-bottom: 30px;
+    }
+
+    .profile-card {
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        border: 2px solid #f0f0f0;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .profile-card:hover {
+        border-color: var(--primary-color);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        transform: translateY(-2px);
+    }
+
+    .profile-card.full-width {
+        grid-column: 1 / -1;
+    }
+
+    .card-icon {
+        font-size: 1.3rem;
+        color: var(--primary-color);
+        margin-right: 10px;
+    }
+
+    .card-label {
+        font-weight: 700;
+        color: #999;
+        text-transform: uppercase;
+        font-size: 0.75rem;
+        letter-spacing: 1px;
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+    }
+
+    .card-value {
+        font-size: 1.1rem;
+        color: var(--dark-color);
+        font-weight: 500;
+        line-height: 1.6;
+        word-break: break-word;
+    }
+
+    .empty-value {
+        color: #aaa;
+        font-style: italic;
+        font-weight: 400;
+    }
+
+    .about-section {
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        border: 2px solid #f0f0f0;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .about-label {
+        font-weight: 700;
+        color: #999;
+        text-transform: uppercase;
+        font-size: 0.75rem;
+        letter-spacing: 1px;
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+    }
+
+    .about-value {
+        font-size: 1rem;
+        color: #555;
+        line-height: 1.8;
+        white-space: pre-wrap;
+        word-break: break-word;
+    }
+
+    @media (max-width: 768px) {
+        .profile-header {
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .profile-header-left {
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .profile-grid {
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .edit-btn {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .profile-header h2 {
+            font-size: 1.4rem;
+        }
+    }
+</style>
+
+<div class="profile-container">
+    <!-- Profile Header -->
+    <div class="profile-header">
+        <div class="profile-header-left">
+            <div class="profile-avatar">
+                <i class="fas fa-utensils"></i>
+            </div>
+            <div class="profile-header-info">
+                <h2>{% if restaurant.restaurant_name %}{{ restaurant.restaurant_name }}{% else %}Restaurant Profile{% endif %}</h2>
+                <p>
+                    <i class="fas fa-id-card"></i>
+                    {% if restaurant.license_number %}
+                        License No: {{ restaurant.license_number }}
+                    {% else %}
+                        License Number: Not provided
+                    {% endif %}
+                </p>
+            </div>
+        </div>
+        <a href="{% url 'edit_profile' %}" class="edit-btn">
+            <i class="fas fa-edit"></i> Edit Profile
+        </a>
+    </div>
+
+    <!-- Contact Information Grid -->
+    <div class="profile-grid">
+        <!-- Email Card -->
+        <div class="profile-card">
+            <div class="card-label">
+                <i class="fas fa-envelope card-icon"></i>
+                Contact Email
+            </div>
+            <div class="card-value">
+                {% if user.email %}
+                    <a href="mailto:{{ user.email }}" style="color: var(--primary-color); text-decoration: none;">
+                        {{ user.email }}
+                    </a>
+                {% else %}
+                    <span class="empty-value">Not provided</span>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Phone Card -->
+        <div class="profile-card">
+            <div class="card-label">
+                <i class="fas fa-phone-alt card-icon"></i>
+                Phone Number
+            </div>
+            <div class="card-value">
+                {% if user.phone %}
+                    <a href="tel:{{ user.phone }}" style="color: var(--primary-color); text-decoration: none;">
+                        {{ user.phone }}
+                    </a>
+                {% else %}
+                    <span class="empty-value">Not provided</span>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Address Card (Full Width) -->
+        <div class="profile-card full-width">
+            <div class="card-label">
+                <i class="fas fa-map-marker-alt card-icon"></i>
+                Restaurant Address
+            </div>
+            <div class="card-value">
+                {% if user.address %}
+                    {{ user.address|linebreaks }}
+                {% else %}
+                    <span class="empty-value">Not provided</span>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Description Section (Full Width) -->
+    <div class="about-section">
+        <div class="about-label">
+            <i class="fas fa-info-circle card-icon"></i>
+            About Restaurant
+        </div>
+        <div class="about-value">
+            {% if restaurant.description and restaurant.description|length > 0 %}
+                {{ restaurant.description|linebreaks }}
+            {% else %}
+                <span class="empty-value">No description provided yet. Click Edit Profile to add details about your restaurant's cuisine, specialties, and services.</span>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+{% endblock %}

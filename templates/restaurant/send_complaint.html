@@ -1,0 +1,33 @@
+{% extends 'restaurant/restaurant_base.html' %}
+
+{% block dashboard_title %}Send Complaint{% endblock %}
+
+{% block dashboard_content %}
+<div class="card" style="max-width: 600px;">
+    <p style="margin-bottom: 25px; color: #666;">If you have any issues or concerns, please let us know. Our admin team
+        will respond to you shortly.</p>
+    <form method="POST">
+        {% csrf_token %}
+        <div class="form-group">
+            <label>Subject</label>
+            {{ form.subject }}
+        </div>
+        <div class="form-group">
+            <label>Message Details</label>
+            {{ form.message }}
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Complaint</button>
+    </form>
+</div>
+
+<style>
+    .form-group input,
+    .form-group textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        outline: none;
+    }
+</style>
+{% endblock %}

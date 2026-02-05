@@ -1,0 +1,27 @@
+{% extends 'admin_module/admin_base.html' %}
+
+{% block dashboard_title %}Reply to Complaint{% endblock %}
+
+{% block dashboard_content %}
+<div class="card">
+    <div style="margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid #eee;">
+        <p><strong>From:</strong> {{ complaint.user.username }}</p>
+        <p><strong>Subject:</strong> {{ complaint.subject }}</p>
+        <p><strong>Message:</strong></p>
+        <p style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-top: 10px;">{{ complaint.message }}</p>
+    </div>
+
+    <form method="POST">
+        {% csrf_token %}
+        <div class="form-group">
+            <label>Your Reply</label>
+            <textarea name="reply"
+                style="height: 150px; width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px;"
+                required>{{ complaint.reply }}</textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Send Reply</button>
+        <a href="{% url 'view_complaints' %}" class="btn btn-outline"
+            style="border-color: #ddd; color: #666; margin-left:10px;">Back</a>
+    </form>
+</div>
+{% endblock %}

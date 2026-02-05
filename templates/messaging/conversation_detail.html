@@ -1,0 +1,320 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Chat with {{ other_user.username }}{% endblock %}
+
+{% block content %}
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    
+    .whatsapp-container {
+        display: flex;
+        flex-direction: column;
+        height: 100vh;
+        background: #fff;
+    }
+    
+    .chat-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 15px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+    }
+    
+    .chat-header-left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .chat-header-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+    }
+    
+    .chat-header-info h5 {
+        margin: 0;
+        font-size: 1rem;
+        font-weight: 600;
+    }
+    
+    .chat-header-status {
+        font-size: 0.75rem;
+        opacity: 0.8;
+    }
+    
+    .messages-container {
+        flex: 1;
+        overflow-y: auto;
+        padding: 20px;
+        background: #f5f5f5;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+    
+    .messages-container::-webkit-scrollbar {
+        width: 8px;
+    }
+    
+    .messages-container::-webkit-scrollbar-track {
+        background: #f1f1f1;
+    }
+    
+    .messages-container::-webkit-scrollbar-thumb {
+        background: #ddd;
+        border-radius: 10px;
+    }
+    
+    .messages-container::-webkit-scrollbar-thumb:hover {
+        background: #ccc;
+    }
+    
+    .message-group {
+        display: flex;
+        margin-bottom: 10px;
+        align-items: flex-end;
+    }
+    
+    .message-group.sent {
+        justify-content: flex-end;
+    }
+    
+    .message-group.received {
+        justify-content: flex-start;
+    }
+    
+    .sender-name {
+        font-size: 0.75rem;
+        color: #666;
+        margin-bottom: 3px;
+        padding: 0 10px;
+    }
+    
+    .message-bubble {
+        max-width: 65%;
+        padding: 10px 14px;
+        border-radius: 18px;
+        word-wrap: break-word;
+        font-size: 0.95rem;
+        line-height: 1.4;
+        box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    }
+    
+    .message-sent .message-bubble {
+        background: #dcf8c6;
+        color: #000;
+        border-bottom-right-radius: 4px;
+    }
+    
+    .message-received .message-bubble {
+        background: white;
+        color: #333;
+        border-bottom-left-radius: 4px;
+        border: 1px solid #e0e0e0;
+    }
+    
+    .message-time {
+        font-size: 0.7rem;
+        color: #999;
+        margin-top: 3px;
+        margin-left: 5px;
+        margin-right: 5px;
+    }
+    
+    .message-sent .message-time {
+        text-align: right;
+    }
+    
+    .empty-state {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+        color: #aaa;
+    }
+    
+    .empty-state i {
+        font-size: 4rem;
+        margin-bottom: 15px;
+        opacity: 0.4;
+    }
+    
+    .empty-state h5 {
+        color: #999;
+        font-weight: 600;
+    }
+    
+    .chat-input-wrapper {
+        padding: 15px 20px;
+        background: white;
+        border-top: 1px solid #e0e0e0;
+        display: flex;
+        gap: 10px;
+        align-items: flex-end;
+    }
+    
+    .chat-input-wrapper form {
+        display: flex;
+        width: 100%;
+        gap: 10px;
+    }
+    
+    .chat-input-wrapper textarea {
+        flex: 1;
+        padding: 12px 15px;
+        border: 1px solid #ddd;
+        border-radius: 25px;
+        font-size: 0.95rem;
+        font-family: inherit;
+        resize: none;
+        max-height: 100px;
+        min-height: 45px;
+        outline: none;
+        transition: border-color 0.3s;
+    }
+    
+    .chat-input-wrapper textarea:focus {
+        border-color: #667eea;
+    }
+    
+    .chat-input-wrapper button {
+        padding: 12px 20px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        border-radius: 50%;
+        width: 45px;
+        height: 45px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.1rem;
+        transition: all 0.3s;
+    }
+    
+    .chat-input-wrapper button:hover {
+        transform: scale(1.05);
+        box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    }
+    
+    .date-divider {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #999;
+        font-size: 0.8rem;
+        margin: 15px 0;
+        justify-content: center;
+    }
+    
+    .date-divider::before,
+    .date-divider::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: #ddd;
+    }
+</style>
+
+<div class="whatsapp-container">
+    <!-- Chat Header -->
+    <div class="chat-header">
+        <div class="chat-header-left">
+            <a href="{% url 'conversations_list' %}" style="color: white; font-size: 1.3rem; text-decoration: none;">
+                <i class="fas fa-arrow-left"></i>
+            </a>
+            <div class="chat-header-avatar">
+                <i class="fas fa-users"></i>
+            </div>
+            <div class="chat-header-info">
+                <h5>
+                    {% if user_type == 'restaurant' %}
+                        {{ conversation.ngo.ngo_name }}
+                    {% else %}
+                        {{ conversation.restaurant.restaurant_name }}
+                    {% endif %}
+                </h5>
+                <div class="chat-header-status">
+                    <i class="fas fa-circle" style="color: #4caf50; font-size: 0.6rem;"></i> Active now
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Messages Display -->
+    <div class="messages-container" id="messages-container">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message-group {% if message.sender == request.user %}sent{% else %}received{% endif %}">
+                    {% if message.sender != request.user %}
+                        <div class="sender-name">{{ message.sender.username }}</div>
+                    {% endif %}
+                    <div style="display: flex; flex-direction: column; align-items: {% if message.sender == request.user %}flex-end{% else %}flex-start{% endif %};">
+                        <div class="message-bubble">
+                            {{ message.content }}
+                        </div>
+                        <div class="message-time">{{ message.created_at|date:"H:i" }}</div>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="empty-state">
+                <i class="fas fa-comments"></i>
+                <h5>No messages yet</h5>
+                <p style="font-size: 0.9rem;">Start the conversation below!</p>
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- Message Input -->
+    <div class="chat-input-wrapper">
+        <form method="post">
+            {% csrf_token %}
+            <textarea 
+                name="content" 
+                placeholder="Type a message..." 
+                required
+            ></textarea>
+            <button type="submit" title="Send">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </form>
+    </div>
+</div>
+
+<script>
+    // Auto-scroll to bottom of messages
+    var messagesContainer = document.getElementById('messages-container');
+    if (messagesContainer) {
+        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+    }
+    
+    // Auto-expand textarea
+    var textarea = document.querySelector('.chat-input-wrapper textarea');
+    if (textarea) {
+        textarea.addEventListener('input', function() {
+            this.style.height = 'auto';
+            this.style.height = Math.min(this.scrollHeight, 100) + 'px';
+        });
+    }
+</script>
+{% endblock %}

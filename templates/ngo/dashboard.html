@@ -1,0 +1,32 @@
+{% extends 'ngo/ngo_base.html' %}
+
+{% block dashboard_title %}Portal Overview{% endblock %}
+
+{% block dashboard_content %}
+<div class="stats-grid">
+    <div class="stat-card">
+        <i class="fas fa-search" style="font-size: 2rem; color: var(--secondary-color); margin-bottom: 10px;"></i>
+        <h3>{{ available_food_count }}</h3>
+        <p>Available Food</p>
+    </div>
+    <div class="stat-card">
+        <i class="fas fa-clock" style="font-size: 2rem; color: var(--accent-color); margin-bottom: 10px;"></i>
+        <h3>{{ my_requests_count }}</h3>
+        <p>My Total Requests</p>
+    </div>
+    <div class="stat-card">
+        <i class="fas fa-check-double" style="font-size: 2rem; color: var(--success-color); margin-bottom: 10px;"></i>
+        <h3>{{ approved_requests }}</h3>
+        <p>Success Donations</p>
+    </div>
+</div>
+
+<div class="card" style="margin-top: 30px; border-left: 5px solid var(--secondary-color);">
+    <h3 style="margin-bottom: 15px;">Welcome to the NGO Network</h3>
+    <p>You can search for fresh surplus food from local restaurants and request funds for community projects.</p>
+    <div style="margin-top: 20px;">
+        <a href="{% url 'view_available_food' %}" class="btn btn-primary"
+            style="background-color: var(--secondary-color);">Find Food Today</a>
+    </div>
+</div>
+{% endblock %}

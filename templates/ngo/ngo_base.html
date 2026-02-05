@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="sidebar">
+        <h3 style="padding: 0 30px 20px; color: var(--secondary-color);">NGO Panel</h3>
+        <a href="{% url 'ngo_home' %}" class="sidebar-link">
+            <i class="fas fa-chart-line"></i> Dashboard
+        </a>
+        <a href="{% url 'view_available_food' %}" class="sidebar-link">
+            <i class="fas fa-search"></i> Find Food
+        </a>
+        <a href="{% url 'ngo_requests' %}" class="sidebar-link">
+            <i class="fas fa-hand-holding-heart"></i> My Requests
+        </a>
+        
+        <a href="{% url 'ngo_profile' %}" class="sidebar-link">
+            <i class="fas fa-university"></i> NGO Profile
+        </a>
+        <a href="{% url 'ngo_send_complaint' %}" class="sidebar-link">
+            <i class="fas fa-exclamation-triangle"></i> Reports
+        </a>
+        <a href="{% url 'ngo_replies' %}" class="sidebar-link">
+            <i class="fas fa-reply-all"></i> Replies
+        </a>
+        <a href="{% url 'conversations_list' %}" class="sidebar-link">
+            <i class="fas fa-comments"></i> Messages
+        </a>
+        <a href="{% url 'ngo_send_feedback' %}" class="sidebar-link">
+            <i class="fas fa-star"></i> Send Feedback
+        </a>
+        <a href="{% url 'ngo_change_password' %}" class="sidebar-link">
+            <i class="fas fa-key"></i> Security
+        </a>
+    </div>
+    <div class="main-content">
+        <h2 style="margin-bottom: 30px;">{% block dashboard_title %}NGO Dashboard{% endblock %}</h2>
+        {% block dashboard_content %}{% endblock %}
+    </div>
+</div>
+{% endblock %}
